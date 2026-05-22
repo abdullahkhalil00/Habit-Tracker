@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Streaks</h1>
+                <p class="app-subtitle">Schedule your day easily</p>
+            </div>
+        </header>
+<main class="main-app" >
+        <section class="add-habits-section">
+
+            <form class="add-habit-form" id="addhabbitform">
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="text"
+                        id="habit-input"
+                        class="habit-input"
+                        placeholder="write habit name add click on add"
+                    >
+
+                    <button type="submit" class="add-btn">
+                        <span class="btn-add-icon">+</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="empty-state" id="emptystate">
+
+            <div class="empty-state-content">
+
+                <div class="empty-state-icon">📝</div>
+
+                <h2>start building your streaks</h2>
+
+                <p>
+                    Add your first habit and stat tracking.
+                    Always remember discipline makes man perfect
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="tracking-section" id="trackerSection">
+
+            <div class="week-nav">
+
+                <button
+                    class="btn-nav btn-prev"
+                    id="btnPrevWeek"
+                    aria-label="Previous week"
+                >
+                    <span class="nav-arrow">←</span>
+                </button>
+
+                <div class="week-info">
+
+                    <h2
+                        class="week-label"
+                        id="weekLabel"
+                    ></h2>
+
+                    <button
+                        class="btn-today"
+                        id="btnToday"
+                        aria-label="Jump to today"
+                    >
+                        Today
+                    </button>
+
+                </div>
+
+                <button
+                    class="btn-nav btn-next"
+                    id="btnNextWeek"
+                    aria-label="Next week"
+                >
+                    <span class="nav-arrow">→</span>
+                </button>
+
+            </div>
+
+            <div class="grid-container">
+
+                <div
+                    class="weekday-headers"
+                    id="weekdayHeaders"
+                ></div>
+
+                <div
+                    class="habits-grid"
+                    id="habitsGrid"
+                ></div>
+
+            </div>
+
+        </section>
+</main>
+    </div>
+
+</body>
+
+</html>

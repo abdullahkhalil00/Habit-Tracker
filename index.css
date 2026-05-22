@@ -1,0 +1,652 @@
+:root {
+
+    --color-bg: #fafaf9;
+    --color-surface: #ffffff;
+    --color-border: #e7e5e4;
+
+    --color-text-primary: #1c1917;
+    --color-text-secondary: #78716f;
+    --color-text-muted: #a8a29e;
+
+    --color-accent: #ea580c;
+    --color-accent-light: #fed7aa;
+
+    --color-success: #16a34a;
+    --color-success-light: #dcfce7;
+
+    --font-display:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+
+    --font-body:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    --cell-size: 56px;
+    --cell-size-mobile: 40px;
+
+    --transition-fast:
+        150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --transition-normal:
+        250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --shadow-sm:
+        0 1px 2px rgba(0, 0, 0, 0.05);
+
+    --shadow-md:
+        0 4px 6px rgba(0, 0, 0, 0.07);
+
+    --shadow-lg:
+        0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    height: 100%;
+
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: var(--font-body);
+
+    background-color: var(--color-bg);
+
+    color: var(--color-text-primary);
+
+    line-height: 1.6;
+
+}
+
+.app {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(180deg,
+            var(--color-bg) 0%,
+            #f5f3f1 100%);
+
+}
+
+.app-header {
+
+    background: var(--color-surface);
+
+    border-bottom:
+        1px solid var(--color-border);
+
+    padding:
+        var(--space-xl) var(--space-md);
+
+    box-shadow: var(--shadow-sm);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+}
+.header-content{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+.main-app {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+}
+.app-title{
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-xs);
+}
+.app-subtitle{
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.add-habits-section {
+    margin-bottom: var(--space-2xl);
+    animation: slideDown 400ms ease-out;
+}
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+}
+.add-habit-form {
+    display: flex;
+   
+}
+.input-wrapper {
+    display: flex;
+    gap: var(--space-sm);
+    width: 100%;
+    max-width: 500px;
+}
+.habit-input {
+    flex: 1;
+    padding: var(--space-md) var(--space-lg);
+    font-size: 16px;
+    font-family: inherit;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.habit-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+.habit-input::placeholder {
+    color: var(--color-text-muted);
+}
+.add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.add-btn:hover {
+    background: #ae471b;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+.add-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2);
+}
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: var(--space-2xl) var(--space-lg);
+    text-align: center;
+    animation: fadeIn 400ms ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.empty-state-content {
+    max-width: 400px;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-lg);
+    display: block;
+}
+
+.empty-state h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+    color: var(--color-text-primary);
+}
+
+.empty-state p {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+.week-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2xl);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.week-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    flex: 1;
+    justify-content: center;
+    min-height: 50px;
+}
+
+.week-label {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+}
+
+.btn-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--color-text-primary);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.btn-nav:hover:not(:disabled) {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent);
+}
+
+.btn-nav:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.btn-nav:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+.btn-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.nav-arrow {
+    display: inline-block;
+}
+
+.btn-today {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-today:hover {
+    background: #d94a0c;
+    transform: translateY(-1px);
+}
+
+.btn-today:active {
+    transform: translateY(0);
+}
+
+.btn-today:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2);
+}
+.habit-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.habit-checkbox {
+    position: relative;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    cursor: pointer;
+}
+
+.habit-checkbox input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    margin: 0;
+}
+
+.habit-checkbox-visual {
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    transition: all var(--transition-normal);
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.habit-checkbox input:focus-visible+.habit-checkbox-visual {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Disabled State (Future Dates) */
+.habit-checkbox input:disabled+.habit-checkbox-visual {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--color-bg);
+}
+
+
+
+@media (max-width: 768px) {
+    .weekday-headers {
+        grid-template-columns: 100px repeat(7, 1fr);
+    }
+
+    .habit-row {
+        grid-template-columns: 100px repeat(7, 1fr);
+    }
+
+    .habit-checkbox {
+        width: var(--cell-size-mobile);
+        height: var(--cell-size-mobile);
+    }
+
+    .main-app {
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .app-header {
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .app-title {
+        font-size: 1.5rem;
+    }
+
+    .week-nav {
+        gap: var(--space-sm);
+    }
+
+    .week-info {
+        gap: var(--space-md);
+    }
+
+    .btn-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .btn-today {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.8rem;
+    }
+}
+
+/* Mobile (360px - 480px) */
+@media (max-width: 480px) {
+    .weekday-headers {
+        grid-template-columns: 80px repeat(7, 1fr);
+    }
+
+    .habit-row {
+        grid-template-columns: 80px repeat(7, 1fr);
+    }
+
+    .habit-cell {
+        padding: 0;
+    }
+
+    .habit-checkbox {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .habit-checkbox-visual {
+        border-radius: 6px;
+        font-size: 1.125rem;
+    }
+
+    .input-wrapper {
+        gap: var(--space-xs);
+    }
+
+    .habit-input {
+        padding: var(--space-md) var(--space-md);
+        font-size: 1rem;
+    }
+
+    .add-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+    }
+
+    .main-app {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    .app-header {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    .app-title {
+        font-size: 1.25rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.75rem;
+    }
+
+    .week-nav {
+        margin-bottom: var(--space-xl);
+    }
+
+    .week-info {
+        width: 100%;
+        gap: var(--space-sm);
+        padding-bottom: var(--space-md);
+    }
+
+    .week-label {
+        font-size: 1rem;
+    }
+
+    .btn-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 0.875rem;
+        flex: 0 0 auto;
+    }
+
+    .btn-today {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.75rem;
+    }
+
+    .habit-name-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+
+    .habit-name {
+        font-size: 0.9rem;
+        max-width: 100%;
+    }
+
+    .habit-streak {
+        font-size: 0.75rem;
+        padding: var(--space-xs) var(--space-xs);
+    }
+
+    .weekday-name {
+        font-size: 0.65rem;
+    }
+
+    .weekday-date {
+        font-size: 0.875rem;
+    }
+
+    .weekday-header.is-today .weekday-date {
+        aspect-ratio: auto;
+        width: auto;
+        min-width: 30px;
+    }
+
+    .btn-delete {
+        width: 28px;
+        height: 28px;
+        font-size: 0.875rem;
+    }
+
+    .add-habits-section {
+        margin-bottom: var(--space-xl);
+    }
+
+    .empty-state {
+        min-height: 300px;
+        padding: var(--space-xl) var(--space-md);
+    }
+
+    .empty-state-icon {
+        font-size: 3rem;
+    }
+
+    .empty-state h2 {
+        font-size: 1.25rem;
+    }
+}
+
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #1c1917;
+        --color-surface: #292524;
+        --color-border: #44403c;
+        --color-text-primary: #fafaf9;
+        --color-text-secondary: #a8a29e;
+        --color-text-muted: #78716f;
+    }
+
+    .empty-state {
+        background: transparent;
+    }
+
+    .habit-checkbox-visual {
+        background: var(--color-surface);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .habit-checkbox input:hover+.habit-checkbox-visual {
+        background: #3f3935;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Accessibility: High Contrast */
+@media (prefers-contrast: more) {
+    .habit-checkbox-visual {
+        border-width: 3px;
+    }
+
+    .add-btn {
+        border: 2px solid currentColor;
+    }
+    .btn-today {
+        border: 2px solid currentColor;
+    }
+}
+
+
+@media (min-width: 1440px) {
+    .main-app {
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .app-header {
+        padding: var(--space-2xl) var(--space-xl);
+    }
+
+    .add-habits-section {
+        margin-bottom: var(--space-2xl);
+    }
+}
